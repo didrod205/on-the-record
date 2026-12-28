@@ -79,7 +79,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{font:400 18px
 .spin{width:220px;height:6px;background:var(--line);overflow:hidden;margin:26px 0}.spin i{display:block;width:35%;height:100%;background:var(--pen);animation:go 1.4s infinite ease-in-out alternate}
 @keyframes go{to{transform:translateX(186%)}}
 /* finished comment */
-.finish{display:grid;grid-template-columns:330px minmax(0,1fr);gap:48px;margin-top:30px;align-items:start}.get{grid-column:1}#who{grid-column:1;margin:0;gap:14px}.finish .paper{grid-column:2;grid-row:1/span 2}
+.finish{display:grid;grid-template-columns:330px minmax(0,1fr);gap:48px;margin-top:30px;align-items:start}.finish{grid-template-rows:auto 1fr}.get{grid-column:1}#who{grid-column:1;margin:0;gap:14px}.finish .paper{grid-column:2;grid-row:1/span 2}
 .paper .gone{color:var(--soft);font-style:normal}
 .paper{border:1px solid var(--line);padding:36px 40px 40px 66px;position:relative;font:400 17px/1.55 var(--serif)}
 .paper::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:4px;border:solid var(--pen);border-width:0 1px;opacity:.5}
