@@ -115,7 +115,7 @@ function sign(err) {
 async function take(b) {
   if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(b.type)) return sign(api.explain({ code: 'wrong_type' }));
   if (b.size > 60 * 1048576) return sign(api.explain({ code: 'too_big' }));
-  const d = await duration(b); if (d > 92) return sign(api.explain({ code: 'too_long' }));
+  const d = await duration(b); if (!(d > 0)) return sign(api.explain({ code: 'bad_video' })); if (d > 92) return sign(api.explain({ code: 'too_long' }));
   review(b);
 }
 function review(blob) {
