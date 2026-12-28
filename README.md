@@ -30,7 +30,7 @@ The ASL video is the original. The English is a translation, and the copy says s
 | Find line times when IRIS 5 gives one time for the whole video | the same, for timing only | `slr.4.md` |
 | Sign one line again | the same, for one short clip | `iris.5.gaze` |
 | Sign the English back | `POST /v1/sign/generations`, one job per line | `slg.3.md` |
-| Delete the video | `DELETE /v1/files/{id}` when the job ends, or by a timer after about 20 minutes | |
+| Delete the video | `DELETE /v1/files/{id}` when the job ends, or by a timer within about 30 minutes | |
 
 The page talks to a Cloudflare Worker (`worker/worker.js`). The Worker holds the key, checks clip length, sets spending limits, and deletes uploads.
 
