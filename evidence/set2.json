@@ -1,0 +1,937 @@
+[
+{
+"avatar": "v2-subject-2",
+"script": [
+"I use the library on Oak Street every day.",
+"The new hours start on Monday, April 5.",
+"The library will close at 4 p.m.",
+"I finish work at five.",
+"Please keep it open until 7 p.m."
+],
+"iris.5.gaze": {
+"confidence": 0.9956328204559478,
+"segments": [
+[
+0.0,
+11.567,
+"I use the library on Oak Street every day. The new hours start on Monday, April 5th. The library will close at 4 p.m. I finish work at 5 p.m. Please keep it open until 7 p.m."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9942809257513616,
+"segments": [
+[
+0.0,
+11.567,
+"I use the library on Oak Street every day. The new hours start on Monday, April 5th, and the library will close at 4 p.m. I finish work at 5 p.m. Please keep it open until 7 p.m."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7681907350048194,
+"segments": [
+[
+0.3,
+2.933,
+"I use the library on Oak Street every day."
+],
+[
+3.1,
+6.0,
+"The new hours start on Monday, April 5th."
+],
+[
+6.3,
+8.0,
+"The library will close at 5 PM."
+],
+[
+8.3,
+11.467,
+"Please keep the library open until 6 PM."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"My son Daniel rides bus number 12.",
+"The bus was late 15 times last month.",
+"The driver does not know any signs.",
+"My son missed his lunch twice.",
+"Please train the drivers."
+],
+"iris.5.gaze": {
+"confidence": 0.9477805500459188,
+"segments": [
+[
+0.3,
+5.6,
+"My son Daniel rode bus number 12, and it was late 15 times last month."
+],
+[
+5.9,
+8.133,
+"The driver doesn't know any sign language."
+],
+[
+8.3,
+10.4,
+"My son missed his lunch twice."
+],
+[
+10.567,
+11.6,
+"Please train the driver."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9784073761962406,
+"segments": [
+[
+0.3,
+5.6,
+"My son Daniel rode bus number 12 and the bus was late 15 times last month."
+],
+[
+5.9,
+8.0,
+"The driver doesn't know any signs."
+],
+[
+8.3,
+10.4,
+"My son missed his lunch twice."
+],
+[
+10.7,
+11.6,
+"Please train the driver."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.8460601983666088,
+"segments": [
+[
+0.3,
+5.6,
+"My son Daniel rode bus number 12 late last month."
+],
+[
+5.9,
+8.0,
+"The driver didn't know any signs."
+],
+[
+8.3,
+11.6,
+"My son's lunch was burnt twice. Please train the drivers."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"The city will cut down 200 trees.",
+"I do not support this plan.",
+"Nobody asked the people who live here.",
+"The trees keep our street cool.",
+"Please plant new trees first."
+],
+"iris.5.gaze": {
+"confidence": 0.9942325979677692,
+"segments": [
+[
+0.3,
+2.8,
+"The city will cut down 200 trees."
+],
+[
+2.967,
+4.533,
+"I don't support this plan."
+],
+[
+4.833,
+7.2,
+"No one asked the people who live here."
+],
+[
+7.5,
+9.467,
+"Trees keep our streets cool."
+],
+[
+9.633,
+11.067,
+"Please plant new trees first."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9850997957115956,
+"segments": [
+[
+0.3,
+2.267,
+"The city will cut down trees."
+],
+[
+2.433,
+4.533,
+"I don't support this plan."
+],
+[
+4.833,
+7.2,
+"No one asks the people who live here."
+],
+[
+7.5,
+9.467,
+"Trees keep our area cool."
+],
+[
+9.633,
+11.067,
+"Please plant new trees first."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.8661003100684929,
+"segments": [
+[
+0.3,
+2.8,
+"The city will cut down 200 trees."
+],
+[
+2.967,
+4.533,
+"I don't support this plan."
+],
+[
+4.833,
+7.2,
+"No one asks the people who live here."
+],
+[
+7.633,
+9.467,
+"The trees keep our area cool."
+],
+[
+9.633,
+11.2,
+"Please plant new trees first."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"I have three questions about the budget.",
+"Why did the cost go up by 30 percent?",
+"Who will pay for it?",
+"The report does not say.",
+"I want an answer before the vote on Thursday."
+],
+"iris.5.gaze": {
+"confidence": 0.9966845298622496,
+"segments": [
+[
+0.0,
+10.433,
+"I have three questions about the budget. Why did the fees go up by 30%? Who will pay for the report? Don't say anything yet. I want to answer before the vote on Thursday."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.7973548120974648,
+"segments": [
+[
+0.3,
+2.4,
+"I have three questions about the budget."
+],
+[
+2.567,
+5.2,
+"Why did the fee go up by 30 percent?"
+],
+[
+5.367,
+7.333,
+"Who will pay for the report?"
+],
+[
+7.5,
+8.267,
+"Don't tell me."
+],
+[
+8.433,
+10.267,
+"I want to answer before the election on Thursday."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7351414279283717,
+"segments": [
+[
+0.3,
+2.4,
+"I have three questions about the budget."
+],
+[
+2.567,
+5.2,
+"Why did it go up by 30 percent?"
+],
+[
+5.367,
+7.467,
+"Who will pay for the report?"
+],
+[
+7.633,
+10.4,
+"I want to answer before the vote on Thursday."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"The senior center has no videophone.",
+"My father is Deaf and he is 82 years old.",
+"He eats lunch there every Wednesday.",
+"He cannot call me when he needs a ride.",
+"One videophone would help many people."
+],
+"iris.5.gaze": {
+"confidence": 0.9404964785019014,
+"segments": [
+[
+0.3,
+2.933,
+"The senior center has no videophone."
+],
+[
+3.1,
+5.6,
+"My dad is Deaf and 72 years old."
+],
+[
+5.767,
+7.733,
+"He eats lunch there every Wednesday."
+],
+[
+8.033,
+10.4,
+"He can't call me when he needs a ride."
+],
+[
+10.967,
+12.667,
+"A videophone would help many people."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9101768763408548,
+"segments": [
+[
+0.3,
+3.2,
+"The senior center has no VP (video phone) call."
+],
+[
+3.367,
+5.6,
+"My dad is deaf and 72 years old."
+],
+[
+5.767,
+7.733,
+"He eats lunch there every Wednesday."
+],
+[
+7.9,
+10.4,
+"He can't call me when he needs a ride."
+],
+[
+10.567,
+12.667,
+"Having one would help a lot of people."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.8544204151189702,
+"segments": [
+[
+0.3,
+5.6,
+"The senior center has no videophone. My dad is deaf and he's 72 years old."
+],
+[
+5.9,
+7.733,
+"He eats lunch there every Wednesday."
+],
+[
+8.033,
+9.2,
+"He can't call me when he's there."
+],
+[
+9.8,
+12.7,
+"I need a videophone there and it would help many people."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"I am a nurse and I work at night.",
+"The last train leaves at 11 p.m.",
+"I need a train after midnight.",
+"A taxi costs me 40 dollars.",
+"Please add one late train."
+],
+"iris.5.gaze": {
+"confidence": 0.999032810054244,
+"segments": [
+[
+0.0,
+9.733,
+"I'm a nurse, and I work at night. The last train leaves at 11 p.m. I need a seat after midnight, and that costs me forty dollars. Please add one late seat."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9990155804059524,
+"segments": [
+[
+0.0,
+9.733,
+"I'm a nurse and I work in the evening. The last train leaves at 11 p.m. I need to sit after midnight, and that costs me forty dollars. Please add one late seat."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7261396726248204,
+"segments": [
+[
+0.3,
+2.267,
+"I'm a nurse and I work at night."
+],
+[
+2.433,
+4.667,
+"The last train leaves at 11:00 p.m."
+],
+[
+4.833,
+6.4,
+"I need a seat after midnight."
+],
+[
+6.7,
+8.0,
+"The taxi costs $40."
+],
+[
+8.433,
+9.733,
+"Please add one late seat."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"The school play was last Friday.",
+"There was one interpreter for two stages.",
+"My daughter Lily was on the other stage.",
+"I did not understand her lines.",
+"Next year, please hire two interpreters."
+],
+"iris.5.gaze": {
+"confidence": 0.9747127673447828,
+"segments": [
+[
+0.3,
+2.0,
+"The school play was last Wednesday."
+],
+[
+2.167,
+7.333,
+"There was an interpreter for only one stage, and my daughter Lily was on the other stage."
+],
+[
+7.5,
+8.8,
+"I couldn't understand her lines."
+],
+[
+8.967,
+10.667,
+"Next year, please hire two interpreters."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9748158442888942,
+"segments": [
+[
+0.3,
+4.667,
+"At the school play last Wednesday, there was an interpreter for only one of the two stages."
+],
+[
+4.833,
+8.8,
+"My daughter Lilly was on the other stage, and I couldn't understand her lines."
+],
+[
+8.967,
+10.667,
+"Next year, please hire two interpreters."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7609615348371458,
+"segments": [
+[
+0.3,
+2.0,
+"The school play last Friday."
+],
+[
+2.3,
+4.667,
+"There was an interpreter for the two stages."
+],
+[
+4.833,
+7.333,
+"My daughter Lily was on the other stage."
+],
+[
+7.5,
+10.8,
+"I don't understand her lines next year; please hire two interpreters."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"The sidewalk on Pine Street is broken.",
+"My neighbor fell there in December.",
+"She broke her arm.",
+"I wrote to the city five times.",
+"No one has fixed it."
+],
+"iris.5.gaze": {
+"confidence": 0.8891171932195304,
+"segments": [
+[
+0.3,
+2.267,
+"The sidewalk was broken."
+],
+[
+2.433,
+5.867,
+"My neighbor fell and broke his arm."
+],
+[
+6.033,
+7.6,
+"I wrote to the city five times."
+],
+[
+7.767,
+8.533,
+"No one fixed it."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9869889777207802,
+"segments": [
+[
+0.3,
+3.467,
+"The road was broken and my neighbor fell."
+],
+[
+4.3,
+5.867,
+"He broke his arm."
+],
+[
+6.033,
+8.533,
+"I wrote to the city five times, and no one fixed it."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7008087431239493,
+"segments": [
+[
+0.3,
+3.867,
+"The dock was broken and my neighbor fell."
+],
+[
+4.3,
+5.867,
+"He broke his arm."
+],
+[
+6.033,
+7.6,
+"I wrote to the city five times."
+],
+[
+7.767,
+8.667,
+"No one fixed it."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"I agree with the new bike lane.",
+"It should be wider.",
+"Cars drive too fast near the school.",
+"Children cross there every morning.",
+"Please lower the speed limit to 20."
+],
+"iris.5.gaze": {
+"confidence": 0.9884213734700076,
+"segments": [
+[
+0.3,
+2.0,
+"I agree with the new bike lane."
+],
+[
+2.167,
+5.6,
+"Large cars drive too fast near the school."
+],
+[
+5.767,
+7.733,
+"Children are there every morning."
+],
+[
+8.033,
+9.733,
+"Please lower the speed limit to 20."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9884213734700076,
+"segments": [
+[
+0.3,
+2.0,
+"I agree with the new bike lane."
+],
+[
+2.167,
+5.6,
+"Large cars drive too fast near the school."
+],
+[
+5.767,
+7.733,
+"Children are there every morning."
+],
+[
+8.033,
+9.733,
+"Please lower the speed limit to 20."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7265073671889464,
+"segments": [
+[
+0.3,
+2.133,
+"I agree with the new bike lane."
+],
+[
+2.3,
+6.267,
+"It's supposed to be huge, but buses drive too fast near the school and children."
+],
+[
+6.433,
+9.867,
+"They're there every morning. Please lower the speed limit to 20."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"The meeting video is on your website.",
+"It has captions, but they are wrong.",
+"It says the tax goes down.",
+"The mayor said the tax goes up.",
+"Please correct the captions this week."
+],
+"iris.5.gaze": {
+"confidence": 0.9903027983702364,
+"segments": [
+[
+0.3,
+2.667,
+"The conference video is on your website."
+],
+[
+2.833,
+9.867,
+"It has captions, but they incorrectly said taxes are going down, when Tony actually said taxes are going up."
+],
+[
+10.167,
+12.0,
+"Please correct the captions this week."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9914091776218804,
+"segments": [
+[
+0.0,
+12.067,
+"The conference video on your website has captions, but they're wrong. They said \"tax go down\" when the speaker actually said \"tax go up.\" Please correct the captions this week."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7681007832172247,
+"segments": [
+[
+0.3,
+5.067,
+"The meeting video on your website has captions, but they're wrong."
+],
+[
+5.5,
+7.067,
+"They say it's going to go down."
+],
+[
+7.367,
+9.867,
+"Tony says it's going to go up."
+],
+[
+10.167,
+12.0,
+"Please correct the captions this week."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"Our farmers market opens in March.",
+"I sell honey there on weekends.",
+"The new fee is 90 dollars a day.",
+"Last year it was 50.",
+"Small sellers cannot pay that much."
+],
+"iris.5.gaze": {
+"confidence": 0.7705987208124156,
+"segments": [
+[
+0.3,
+4.8,
+"Our farmers market opened in March, and we sell there on weekends."
+],
+[
+4.967,
+6.667,
+"The new price is $90 a day."
+],
+[
+6.967,
+8.0,
+"Last year it was $50 a day."
+],
+[
+8.167,
+9.467,
+"Small sellers can't afford that."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9729257062847092,
+"segments": [
+[
+0.3,
+4.8,
+"Our farmers market opened in March, and I sell honey there on weekends."
+],
+[
+4.967,
+7.6,
+"The new fee is $90 a day, up from last year."
+],
+[
+7.767,
+9.733,
+"The 50 small sellers can't afford to pay that much."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7462154506154967,
+"segments": [
+[
+0.3,
+2.667,
+"Our farmers market opened in March."
+],
+[
+2.833,
+4.8,
+"I sell honey there on weekends."
+],
+[
+4.967,
+7.2,
+"The new price is $90 a day next year."
+],
+[
+7.233,
+9.733,
+"Small sellers can't pay that much."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"I have voted here since 1998.",
+"This year my polling place moved.",
+"I never got a letter about it.",
+"I waited in line for three hours.",
+"Please send the letters before September."
+],
+"iris.5.gaze": {
+"confidence": 0.9790844881591734,
+"segments": [
+[
+0.3,
+2.4,
+"I've been voting here since 1998."
+],
+[
+2.567,
+5.067,
+"This year, my polling place moved."
+],
+[
+5.367,
+7.333,
+"I never received a letter about the change."
+],
+[
+7.5,
+9.733,
+"I waited in line for three hours."
+],
+[
+9.9,
+11.867,
+"Please send a letter before September."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9943304454691846,
+"segments": [
+[
+0.3,
+2.4,
+"I've voted here since 1998."
+],
+[
+2.567,
+7.2,
+"This year, my polling place moved, and I never received a letter about it."
+],
+[
+7.5,
+9.733,
+"I waited in line for three hours."
+],
+[
+9.9,
+11.867,
+"Please send a letter before September."
+]
+]
+},
+"slr.4.md": {
+"confidence": 0.7989569740454013,
+"segments": [
+[
+0.3,
+3.2,
+"I've voted here since 1998. This year my polling place moved."
+],
+[
+5.367,
+9.867,
+"I never got a letter. I waited in line for three hours."
+],
+[
+10.033,
+12.267,
+"Please send a letter before September."
+]
+]
+}
+}
+]

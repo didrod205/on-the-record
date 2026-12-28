@@ -1,6 +1,7 @@
 // Talks to our relay, never to Sign-Speak directly. The judge code comes from the link and stays in this tab.
 import { toLines } from './record.js';
 import { needsTiming, retime } from './timing.js';
+import { compareReadings } from './compare.js';
 
 export const RELAY = 'https://on-the-record.gdode2080.workers.dev';
 const KEY = 'otr-code';
@@ -42,21 +43,33 @@ export async function translate(blob, hint, onStep = () => {}) {
   const isDone = (x) => ['completed', 'failed', 'canceled'].includes(x.status);
   const forget = (id) => call('GET', `/translations/${id}?file=${f.id}`).catch(() => {}); // a missed delete is caught by the relay's timer
   const t = await call('POST', '/translations', JSON.stringify({ file: f.id, hint }), 'application/json');
-  onStep('Reading your signing.');
+  onStep('Two AI models are reading your signing.');
+  const second = (async () => {
+    const q = await call('POST', '/translations', JSON.stringify({ file: f.id, hint, use: 'second' }), 'application/json');
+    const g = await poll(() => call('GET', `/translations/${q.id}`), isDone, 150000);
+    return g.status === 'completed' ? toLines(g.segments).map((l) => l.text) : null;
+  })().catch(() => null); // without a second reading the lines simply have no marks, and the page says so
   const r = await poll(() => call('GET', `/translations/${t.id}`), isDone);
-  if (r.status !== 'completed') { await forget(t.id); throw new ApiError('failed', r.error || 'The signing could not be read.'); }
+  if (r.status !== 'completed') { await second; await forget(t.id); throw new ApiError('failed', r.error || 'The signing could not be read.'); }
   let segments = toLines(r.segments);
   if (needsTiming(segments)) {
     onStep('Finding the time of each line.');
     try {
-      const q = await call('POST', '/translations', JSON.stringify({ file: f.id, timing: true }), 'application/json');
+      const q = await call('POST', '/translations', JSON.stringify({ file: f.id, use: 'timing' }), 'application/json');
       const g = await poll(() => call('GET', `/translations/${q.id}`), isDone, 120000);
       if (g.status === 'completed') segments = retime(segments, g.segments);
     } catch { /* keep the shared time; the page says so */ }
   }
+  const other = await second;
   await forget(t.id);
   if (!segments.length) throw new ApiError('empty', 'No signing was found in this video.');
-  return { ...r, segments, seconds: ready.seconds };
+  return { ...r, segments: withMarks(segments, other), seconds: ready.seconds };
+}
+
+/** Adds the differences to each line. `diff` is null when there was no second reading. */
+export function withMarks(segments, other) {
+  const d = other && compareReadings(segments.map((s) => s.text), other);
+  return segments.map((s, i) => ({ ...s, diff: d ? d[i] : null }));
 }
 
 /** One line of English in, a video of the avatar signing it out. */

@@ -4,12 +4,13 @@ import { DurableObject } from 'cloudflare:workers';
 
 const API = 'https://api.sign-speak.com/v1';
 const SLR = 'iris.5.gaze';
+const SECOND = 'iris.5.glance';     // second reading of the same video, to mark where the two differ
 const TIMER = 'slr.4.md';          // second reading, used only for its segment times
 const SLG = 'slg.3.md';
 const AVATAR = 'v2-subject-1';
 const MAX_BYTES = 60 * 1024 * 1024;
 const MAX_SECONDS = 95;            // the page stops recording at 90
-const RATE = { slr: 0.30 / 60, slg: 0.40 / 60, timer: 0.125 / 60 }; // US dollars per second, portal price list, 2026-12-28
+const RATE = { slr: 0.30 / 60, slg: 0.40 / 60, timer: 0.125 / 60, second: 0.125 / 60 }; // US dollars per second, portal price list, 2026-12-28
 const TYPES = ['video/mp4', 'video/webm', 'video/quicktime'];
 const ID = /^[a-z]+_[A-Za-z0-9_-]{4,80}$/;
 
@@ -84,13 +85,14 @@ export default {
         return send(200, { id, status: f.status, seconds: f.duration_sec ?? null, error: f.error?.message });
       }
       if (req.method === 'POST' && p[0] === 'translations') {
-        const { file, hint, timing } = await readJson(req);
+        const { file, hint, use } = await readJson(req);
+        const [model, rate] = use === 'timing' ? [TIMER, RATE.timer] : use === 'second' ? [SECOND, RATE.second] : [SLR, RATE.slr];
         if (!ID.test(file || '')) throw new Refuse(400, 'bad_id', 'Bad request.');
         const f = await ss(env, 'GET', `/files/${file}`);
         const sec = f.duration_sec;
         if (!(sec > 0) || sec > MAX_SECONDS) { await meter.forget(file); throw new Refuse(413, 'too_long', 'The video is longer than 90 seconds. Sign a shorter part.'); }
-        if (!(await meter.charge(ip, sec * (timing ? RATE.timer : RATE.slr)))) { await meter.forget(file); throw new Refuse(429, 'day_limit', 'Today\'s live limit is used up.'); }
-        const q = json({ model: timing ? TIMER : SLR, input: { file_id: file }, ...(hint ? { hint: String(hint).slice(0, 300) } : {}) });
+        if (!(await meter.charge(ip, sec * rate))) { await meter.forget(file); throw new Refuse(429, 'day_limit', 'Today\'s live limit is used up.'); }
+        const q = json({ model, input: { file_id: file }, ...(hint ? { hint: String(hint).slice(0, 300) } : {}) });
         const t = await ss(env, 'POST', '/sign/translations', q.body, q.headers);
         return send(202, { id: t.id, status: t.status });
       }

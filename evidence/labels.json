@@ -1,0 +1,171 @@
+{
+ "note": "d = a detail is wrong, c = the claim or request changed. Sentences not listed kept the same meaning. Set 2 labels were written by Claude after seeing only the script and the first reading, before the second reading or any mark was seen. Set 1 labels were written before the new rule existed.",
+ "set1": {
+  "0.1": [
+   "d",
+   "Maple Care"
+  ],
+  "1.3": [
+   "d",
+   "skipped nine"
+  ],
+  "1.5": [
+   "d",
+   "I asked the board"
+  ],
+  "2.1": [
+   "d",
+   "Windermere"
+  ],
+  "2.5": [
+   "d",
+   "a bench"
+  ],
+  "4.1": [
+   "d",
+   "Turkey"
+  ],
+  "4.2": [
+   "d",
+   "for the computers"
+  ],
+  "4.3": [
+   "d",
+   "cutting 15"
+  ],
+  "5.1": [
+   "d",
+   "26th"
+  ],
+  "5.5": [
+   "c",
+   "listen again"
+  ],
+  "7.5": [
+   "d",
+   "answer my email"
+  ],
+  "8.2": [
+   "d",
+   "starts in May"
+  ],
+  "8.3": [
+   "c",
+   "drop by half"
+  ],
+  "9.1": [
+   "d",
+   "7 p.m."
+  ],
+  "9.5": [
+   "d",
+   "will pay extra"
+  ],
+  "10.2": [
+   "d",
+   "version of the form"
+  ],
+  "10.3": [
+   "d",
+   "13th"
+  ],
+  "10.4": [
+   "d",
+   "Wednesday"
+  ],
+  "10.5": [
+   "c",
+   "nonsense"
+  ],
+  "11.2": [
+   "d",
+   "They said"
+  ]
+ },
+ "set2": {
+  "1.1": [
+   "d",
+   "rode bus"
+  ],
+  "1.5": [
+   "d",
+   "train the driver"
+  ],
+  "3.2": [
+   "d",
+   "fees go up"
+  ],
+  "3.3": [
+   "d",
+   "pay for the report"
+  ],
+  "3.4": [
+   "c",
+   "Don't say anything"
+  ],
+  "3.5": [
+   "c",
+   "I want to answer"
+  ],
+  "4.2": [
+   "d",
+   "72 years"
+  ],
+  "5.3": [
+   "d",
+   "I need a seat"
+  ],
+  "5.4": [
+   "d",
+   "that costs me"
+  ],
+  "5.5": [
+   "c",
+   "one late seat"
+  ],
+  "6.1": [
+   "d",
+   "last Wednesday"
+  ],
+  "6.2": [
+   "d",
+   "only one stage"
+  ],
+  "7.1": [
+   "d",
+   "The sidewalk was broken"
+  ],
+  "7.2": [
+   "d",
+   "My neighbor fell"
+  ],
+  "7.3": [
+   "d",
+   "broke his arm"
+  ],
+  "8.2": [
+   "c",
+   "Large cars"
+  ],
+  "8.3": [
+   "d",
+   "Large cars"
+  ],
+  "9.1": [
+   "d",
+   "conference video"
+  ],
+  "9.4": [
+   "d",
+   "Tony"
+  ],
+  "10.1": [
+   "d",
+   "market opened"
+  ],
+  "10.2": [
+   "d",
+   "we sell there"
+  ]
+ }
+}

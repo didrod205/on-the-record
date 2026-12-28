@@ -1,0 +1,727 @@
+[
+{
+"avatar": "v2-subject-2",
+"script": [
+"I have lived on Maple Avenue for twelve years.",
+"The bus to downtown now comes only once an hour.",
+"I do not drive.",
+"If I miss the bus, I am late for work.",
+"Please bring back the 7:30 bus."
+],
+"iris.5.gaze": {
+"confidence": 0.9889121201841252,
+"segments": [
+[
+0.3,
+3.6,
+"I've lived on Maple Care for 12 years."
+],
+[
+3.9,
+7.467,
+"The bus downtown now comes only once an hour."
+],
+[
+7.633,
+10.667,
+"I don't drive, so if I miss the bus, I'm late for work."
+],
+[
+10.833,
+12.667,
+"Please bring back the 7:30 bus."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9889121201841252,
+"segments": [
+[
+0.3,
+3.6,
+"I've lived on Maple Care for 12 years."
+],
+[
+3.9,
+7.467,
+"The bus downtown now comes only once an hour."
+],
+[
+7.633,
+10.667,
+"I don't drive, so if I miss the bus, I'm late for work."
+],
+[
+10.833,
+12.667,
+"Please bring back the 7:30 bus."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"My daughter Emma is in fourth grade.",
+"She is the only Deaf student in her school.",
+"Her interpreter was absent 9 days this year.",
+"Nobody told us before school started.",
+"I ask the board to hire a second interpreter."
+],
+"iris.5.gaze": {
+"confidence": 0.9661533784806384,
+"segments": [
+[
+0.3,
+2.667,
+"My daughter, Emma, is in the fourth grade."
+],
+[
+2.833,
+4.933,
+"She's the only deaf student in her school."
+],
+[
+5.1,
+10.8,
+"Her interpreter has skipped nine days this year, and nobody told us before school started."
+],
+[
+10.967,
+13.6,
+"I asked the board to hire a second interpreter."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9674932224449462,
+"segments": [
+[
+0.3,
+4.933,
+"My daughter, Emma, is in the fourth grade, and she is the only deaf student in her school."
+],
+[
+5.1,
+10.8,
+"Her interpreter has been absent nine days this year, and nobody told us before school started."
+],
+[
+10.967,
+13.6,
+"I asked the school board to hire a second interpreter for her."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"I support the new park on River Road.",
+"The plan does not show any lights on the walking path.",
+"I need light to see people sign.",
+"Please add lights before the park opens in June.",
+"I also want benches that face each other."
+],
+"iris.5.gaze": {
+"confidence": 0.98151687651298,
+"segments": [
+[
+0.3,
+2.533,
+"I support the new park on Windermere."
+],
+[
+2.7,
+5.6,
+"The plans don't show any lights on the walking path."
+],
+[
+6.033,
+8.0,
+"I need light to see people's signing."
+],
+[
+8.167,
+11.333,
+"Please add lights before the park opens in June."
+],
+[
+11.633,
+14.0,
+"I also want a bench where people can face each other."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9790191153856704,
+"segments": [
+[
+0.3,
+2.133,
+"I support the new park on the river."
+],
+[
+2.3,
+5.2,
+"The plan doesn't show any lights on the walkway."
+],
+[
+5.9,
+8.133,
+"I need light to see people on the path."
+],
+[
+8.3,
+11.333,
+"Please add lights before the park opens in June."
+],
+[
+11.633,
+14.0,
+"I also want benches facing each other."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"The city sent a letter about the water bill.",
+"The letter said to call a phone number.",
+"I cannot use a voice phone.",
+"I went to the office three times.",
+"Please add a text or video option by March 1."
+],
+"iris.5.gaze": {
+"confidence": 0.9853155215630875,
+"segments": [
+[
+0.3,
+7.067,
+"The city sent a notice about water bills that said to call a phone number, but I can't use a voice phone."
+],
+[
+7.233,
+8.8,
+"I've gone to the office three times."
+],
+[
+9.1,
+12.8,
+"Please add text or video options by March 1."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9764269010181806,
+"segments": [
+[
+0.3,
+7.067,
+"The city sent me a water bill that says to call a phone number, but I can't use a voice phone."
+],
+[
+7.367,
+8.8,
+"I've gone to the office three times."
+],
+[
+9.1,
+12.8,
+"Please add text or video options by March 1."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"I am a teacher at Lincoln School.",
+"Our class has 28 students and one computer.",
+"The budget cuts 15 percent from the library.",
+"I am against this cut.",
+"Reading time should never be the first thing to go."
+],
+"iris.5.gaze": {
+"confidence": 0.961713678607616,
+"segments": [
+[
+0.3,
+1.733,
+"I'm a teacher at a school in Turkey."
+],
+[
+2.167,
+5.467,
+"Our class has 28 students for the computers."
+],
+[
+5.633,
+8.0,
+"Some are cutting 15 from the library."
+],
+[
+8.167,
+9.467,
+"I'm against this."
+],
+[
+9.9,
+12.267,
+"Reading time should never be the first thing to go."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9625057919493142,
+"segments": [
+[
+0.3,
+1.733,
+"I'm a teacher at a school in Turkey."
+],
+[
+2.167,
+5.467,
+"Our class has 28 students for computers."
+],
+[
+5.633,
+8.0,
+"Some cut 15 minutes from the library time."
+],
+[
+8.167,
+9.467,
+"I'm against this."
+],
+[
+9.9,
+12.267,
+"Reading time should never be the first thing to go."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"The public hearing was on Tuesday, October 6.",
+"I asked for an interpreter two weeks before.",
+"The city said yes, but no interpreter came.",
+"I sat there for two hours and understood nothing.",
+"Please hold the hearing again."
+],
+"iris.5.gaze": {
+"confidence": 0.8635778344502336,
+"segments": [
+[
+0.3,
+2.933,
+"I went to a general hearing on Tuesday, October 26th."
+],
+[
+3.1,
+8.533,
+"I requested an interpreter two weeks in advance, and the city said yes, but no interpreter came."
+],
+[
+8.833,
+11.467,
+"I sat there for two hours and understood nothing."
+],
+[
+11.767,
+12.667,
+"Please listen again."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.7763613814265831,
+"segments": [
+[
+0.3,
+2.933,
+"I attended the general hearing on Tuesday, October 6th."
+],
+[
+3.1,
+5.333,
+"I requested an interpreter two weeks beforehand."
+],
+[
+5.9,
+8.533,
+"The city said yes, but no interpreter came."
+],
+[
+8.7,
+11.467,
+"I sat there for two hours and understood nothing."
+],
+[
+11.767,
+12.933,
+"Please hold the hearing again."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"The new apartment building has 40 units.",
+"Only two of them are accessible.",
+"That is not enough.",
+"My mother uses a wheelchair and has waited since 2023.",
+"I want the owner, Mr. Harris, to build more."
+],
+"iris.5.gaze": {
+"confidence": 0.9307546815365454,
+"segments": [
+[
+0.3,
+3.2,
+"The new apartment building has 40 units."
+],
+[
+3.367,
+5.067,
+"Only two of them are accessible."
+],
+[
+5.233,
+6.133,
+"That's not enough."
+],
+[
+6.433,
+10.267,
+"My mother uses a wheelchair and has been waiting since 2023."
+],
+[
+10.433,
+11.867,
+"I want the owner, Mr."
+],
+[
+12.033,
+13.6,
+"Harris, to build more accessible units."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9493701872431098,
+"segments": [
+[
+0.3,
+3.2,
+"The new apartment building has 40 units."
+],
+[
+3.367,
+5.067,
+"Only two of them are accessible."
+],
+[
+5.233,
+6.133,
+"That's not enough."
+],
+[
+6.433,
+10.267,
+"My mom uses a wheelchair and has been waiting since 2023."
+],
+[
+10.433,
+11.867,
+"I want the owner, Mr."
+],
+[
+12.033,
+13.6,
+"Harris, to build more."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"The museum has a tour every Saturday.",
+"The tour is never in ASL.",
+"I offered to help train a Deaf guide.",
+"The museum did not answer my email.",
+"One ASL tour a month would be a good start."
+],
+"iris.5.gaze": {
+"confidence": 0.9945339881296258,
+"segments": [
+[
+0.3,
+4.8,
+"The museum has a tour every Saturday, but the tour is never in ASL."
+],
+[
+4.967,
+7.2,
+"I offered to help train Deaf guides."
+],
+[
+7.367,
+12.267,
+"The museum did not answer my email asking for an ASL tour once a month, which would be a good start."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9901597609031888,
+"segments": [
+[
+0.3,
+4.8,
+"The museum offers a tour every Saturday, but never in ASL."
+],
+[
+4.967,
+9.2,
+"I offered to help train Deaf guides, but the museum never answered my email."
+],
+[
+9.367,
+12.267,
+"Setting up an ASL tour one month would be a good start."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"I own a small bakery on Main Street.",
+"The road work started in May.",
+"My sales went down by half.",
+"I am not asking the city to stop the work.",
+"I am asking for a sign that says we are open."
+],
+"iris.5.gaze": {
+"confidence": 0.9047235697388536,
+"segments": [
+[
+0.3,
+2.933,
+"I run a small bakery on Main Street."
+],
+[
+3.1,
+7.2,
+"Roadwork starts in May, and my business is going to drop by half."
+],
+[
+7.367,
+9.2,
+"I don't need the city to stop the work."
+],
+[
+9.367,
+11.467,
+"I just need a sign saying we're open."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9060726771070686,
+"segments": [
+[
+0.3,
+2.933,
+"I own a small bakery on Main Street."
+],
+[
+3.1,
+7.2,
+"Road work starts in May, and my business will drop by half."
+],
+[
+7.367,
+9.2,
+"I don't need the city to stop working."
+],
+[
+9.367,
+11.467,
+"I just need a sign saying we're open."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-2",
+"script": [
+"The community pool closes at 5 p.m.",
+"Many families work until six.",
+"We never get to swim during the week.",
+"Please keep it open until 8 p.m. on Mondays and Thursdays.",
+"My family will pay the extra dollar."
+],
+"iris.5.gaze": {
+"confidence": 0.997757973750496,
+"segments": [
+[
+0.0,
+13.267,
+"The city pool closes at 7 p.m. Many families work until 6 p.m. We never get to swim during the week. Please keep it open until 8 p.m. on Monday and Thursday. My family will pay extra."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9956581663405956,
+"segments": [
+[
+0.0,
+13.267,
+"The city pool closes at 7 p.m. Many families work until 6 p.m., so we never get to go swimming during the week. Please keep it open until 8 p.m. on Monday and Thursday. My family will pay extra."
+]
+]
+}
+},
+{
+"avatar": "default-female",
+"script": [
+"The agency video has no captions.",
+"It has no ASL version.",
+"The form is due on January 15.",
+"I did not know about it until last Friday.",
+"Please give Deaf people 30 more days."
+],
+"iris.5.gaze": {
+"confidence": 0.97265009308686,
+"segments": [
+[
+0.3,
+6.0,
+"The agency's video has no captions, and there's no ASL version of the form, which is due on January 13th."
+],
+[
+6.167,
+8.4,
+"I didn't know about it until last Wednesday."
+],
+[
+8.567,
+10.533,
+"Please, no more feeding Deaf people nonsense."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9671335538086684,
+"segments": [
+[
+0.3,
+3.867,
+"The agency's video has no captions and no ASL version."
+],
+[
+4.033,
+5.733,
+"The forms are due on January 13."
+],
+[
+6.033,
+8.4,
+"I didn't find out about it until last Wednesday."
+],
+[
+8.567,
+10.533,
+"Please give Deaf people more days."
+]
+]
+}
+},
+{
+"avatar": "v2-subject-1",
+"script": [
+"Doctor Chen spoke at the last meeting.",
+"She said the old bridge is safe.",
+"I do not agree with her.",
+"I walk across it every day and I see new cracks.",
+"Please check the bridge before winter."
+],
+"iris.5.gaze": {
+"confidence": 0.9265170038355528,
+"segments": [
+[
+0.3,
+0.667,
+"Dr."
+],
+[
+0.833,
+2.933,
+"Chen spoke in the last meeting."
+],
+[
+3.233,
+5.067,
+"They said the bridge is safe."
+],
+[
+5.233,
+6.133,
+"I don't agree."
+],
+[
+6.3,
+9.733,
+"I walk over the bridge every day, and I've seen a new crack."
+],
+[
+9.9,
+11.6,
+"Please check the bridge before winter."
+]
+]
+},
+"iris.5.glance": {
+"confidence": 0.9407761979783634,
+"segments": [
+[
+0.3,
+0.667,
+"Dr."
+],
+[
+0.833,
+2.933,
+"Chen spoke at the last meeting."
+],
+[
+3.233,
+5.067,
+"She said the bridge is safe."
+],
+[
+5.233,
+6.8,
+"I don't agree with her."
+],
+[
+6.967,
+9.733,
+"I walk over it every day and I see new damage."
+],
+[
+9.9,
+11.6,
+"Please check the bridge before winter."
+]
+]
+}
+}
+]

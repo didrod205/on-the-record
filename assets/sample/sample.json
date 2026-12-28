@@ -46,6 +46,9 @@
       "end": 2.933,
       "text": "I take my two children there every Sunday."
      }
+    ],
+    "other": [
+     "I take my two children there every Sunday."
     ]
    },
    "scriptBack": "assets/sample/script-5.mp4"
@@ -65,6 +68,9 @@
       "end": 2.4,
       "text": "Last month, I attended two community meetings."
      }
+    ],
+    "other": [
+     "Last month, I went to three community meetings."
     ]
    },
    "scriptBack": "assets/sample/script-6.mp4"
@@ -90,5 +96,20 @@
    "script": "Thank you.",
    "back": "assets/sample/back-9.mp4"
   }
+ ],
+ "other": [
+  "Hello, I live on Oak Street.",
+  "I'm Deaf and I use American Sign Language.",
+  "The city wants to close the library on Sundays.",
+  "Please don't close it.",
+  "I took my two children there last month.",
+  "I went to three community meetings, and there were no interpreters.",
+  "Please provide an interpreter at every public meeting.",
+  "Thank you."
+ ],
+ "wrong": [
+  "I took my two children there last month.",
+  "I went to three community meetings.",
+  "Last month, I attended two community meetings."
  ]
 }

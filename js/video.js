@@ -1,4 +1,4 @@
-import { stamp } from './rules.js';
+import { stamp } from './clip.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Plays only one moment of a longer video, again and again. */

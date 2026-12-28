@@ -15,11 +15,12 @@ AI can write that English copy. But if English is your second language, how do y
 1. You say who gets the comment.
 2. You sign, or use a video file.
 3. IRIS 5 turns the video into timed English lines.
-4. For each line you see your own signing at that moment, and an avatar signing the English back. You compare ASL with ASL.
-5. If a line is wrong, you sign only that line again, or change the English.
-6. When every line is confirmed, you get a printable comment, the ASL video, and a table that ties each line to its time.
+4. A second IRIS 5 model reads the same video. Words where the two readings differ are marked. No mark does not mean the line is right.
+5. For each line you see your own signing at that moment, and an avatar signing the English back. You compare ASL with ASL.
+6. If a line is wrong, you sign only that line again, or change the English.
+7. When every line is confirmed, you get a printable comment, the ASL video, and a table that ties each line to its time.
 
-The ASL video is the original. The English is a translation, and the copy says so in its first paragraph. Nothing can be exported before every line is confirmed. We never file the comment for you.
+The ASL video is the original. The English is a translation, and the copy says so in its first paragraph. Nothing can be exported before every line is confirmed. A line you take out stays in the copy as "in the ASL video, taken out of the English by the signer". We never file the comment for you.
 
 ## How it uses the Sign-Speak API
 
@@ -27,6 +28,7 @@ The ASL video is the original. The English is a translation, and the copy says s
 |---|---|---|
 | Upload the video | `POST /v1/files` | |
 | ASL to timed English lines | `POST /v1/sign/translations`, with names and topic as `hint` | `iris.5.gaze` |
+| Mark where a second reading differs | the same video, second job | `iris.5.glance` |
 | Find line times when IRIS 5 gives one time for the whole video | the same, for timing only | `slr.4.md` |
 | Sign one line again | the same, for one short clip | `iris.5.gaze` |
 | Sign the English back | `POST /v1/sign/generations`, one job per line | `slg.3.md` |
@@ -36,7 +38,18 @@ The page talks to a Cloudflare Worker (`worker/worker.js`). The Worker holds the
 
 ## What we measured
 
-Avatars signed 60 invented sentences and IRIS 5 read them back: 40 kept the same meaning, 17 had a wrong detail, 3 changed the claim or request. Signing only the wrong line again made 7 of the 20 right. This is a small test with avatars, not people, and an AI judged it. Every line is in [evidence/roundtrip.md](evidence/roundtrip.md).
+Avatars signed 120 invented sentences and IRIS 5 read them back: 79 kept the same meaning, 34 had a wrong detail, 7 changed the claim or request.
+
+Our first marking rule (numbers, dates, names, "not") marked 40 of 52 lines, so it was little help. We replaced it with two readings, fixed that rule, and tried both on 60 new sentences:
+
+| | First rule | Two readings |
+|---|---|---|
+| Wrong sentences that got a mark | 13 of 21 | 13 of 21 |
+| Right sentences that got a mark | 33 of 39 | 16 of 39 |
+
+8 of 21 wrong sentences still had no mark. That is why a person confirms every line. Signing only the wrong line again made 7 of 20 right.
+
+This is a small test with avatars, not people, and an AI judged it. Every sentence is in [evidence/roundtrip.md](evidence/roundtrip.md). Run `node evidence/compare.mjs` to get the numbers again.
 
 ## Limits
 
