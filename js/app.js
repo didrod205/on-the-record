@@ -17,7 +17,7 @@ const GUIDE = {
   where: 'Choose who will get your comment.',
   privacy: 'Your video goes to a company named Sign-Speak. Sign-Speak may keep it and use it to train AI. You can say no.',
   sign: 'Keep your head and both hands inside the frame. Press the button. Start signing after the countdown.',
-  check: 'Watch both videos. Is the meaning the same? Look for missing names, numbers and days. If the English is wrong, sign the line again.',
+  check: 'Watch both videos. Are they the same or different? If the English is wrong, you can sign that line one more time.',
   done: 'Download your comment. You send it yourself. We do not send it for you.',
 };
 const S = { live: false, room: false, rec: null, hint: '', cur: 0, backs: new Map(), sample: null, agreed: false, form: {}, script: false, busy: false };
