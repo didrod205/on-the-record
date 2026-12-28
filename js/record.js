@@ -28,7 +28,8 @@ export function toLines(segments) {
 }
 
 export function setLines(rec, videoId, segments) {
-  rec.lines = toLines(segments)
+  // Lines that already went through toLines (and maybe retime) carry `shared`; keep them as they are.
+  rec.lines = (segments.every((s) => s.shared) ? segments : toLines(segments))
     .map((s, i) => ({ id: `l${i + 1}`, videoId, start: s.start, end: s.end, text: s.text.trim(), machine: s.text.trim(), state: 'open', how: 'machine', shared: s.shared, tries: [] }));
 }
 

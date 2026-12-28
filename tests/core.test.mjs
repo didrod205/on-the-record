@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { closeLook, clipWindow, stamp, closeLookMessage } from '../js/rules.js';
 import * as R from '../js/record.js';
+import { needsTiming, retime } from '../js/timing.js';
 import { makeZip, crc32 } from '../js/zip.js';
 
 const k = (t) => closeLook(t).kinds.join(',');
@@ -30,3 +31,11 @@ test('spreadsheet formulas are neutralised', () => { const r = rec(); R.edit(r, 
 test('zip opens with the system unzip', async () => { assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926); const z = makeZip([{ name: 'a.txt', data: 'hello' }, { name: 'b.bin', data: new Uint8Array([1, 2, 3]) }]); const p = `${tmpdir()}/otr-test.zip`; writeFileSync(p, new Uint8Array(await z.arrayBuffer())); assert.match(execFileSync('unzip', ['-t', p]).toString(), /No errors/); });
 test('a title stays with its name', () => { const l = R.toLines([{ start: 0, end: 1, text: 'Dr.' }, { start: 1, end: 2, text: 'Chen spoke.' }]); assert.deepEqual(l.map((x) => [x.start, x.end, x.text]), [[0, 2, 'Dr. Chen spoke.']]); assert.equal(R.toLines([{ start: 0, end: 1, text: 'I want Mr. Harris to build.' }]).length, 1); });
 test('one long segment becomes one line per sentence with the same time', () => { const l = R.toLines([{ start: 0.3, end: 13, text: 'It closes at 7 p.m. Many families work until 6 p.m. We never swim.' }]); assert.equal(l.length, 3); assert.ok(l.every((x) => x.start === 0.3 && x.end === 13 && x.shared === 3)); });
+test('a second reading gives times to sentences that shared one', () => {
+  const lines = R.toLines([{ start: 0, end: 13.27, text: 'The city pool closes at 7 p.m. Many families work until 6 p.m. We never get to swim during the week. Please keep it open until 8 p.m. on Monday and Thursday. My family will pay extra.' }]);
+  assert.equal(needsTiming(lines), true);
+  const guide = [{ start: 0.3, end: 4.4, text: 'The community pool closes at 5 and many families work until 6.' }, { start: 4.433, end: 6.8, text: 'We never get to swim during the week.' }, { start: 6.967, end: 10.933, text: 'Please keep it open until 8 on Mondays and Thursdays.' }, { start: 11.1, end: 13.2, text: 'My family will pay extra.' }];
+  const o = retime(lines, guide); assert.deepEqual(o.map((l) => [l.start, l.end, l.shared]), [[0.3, 4.4, 2], [0.3, 4.4, 2], [4.433, 6.8, 1], [6.967, 10.933, 1], [11.1, 13.2, 1]]);
+  assert.equal(o[0].text, 'The city pool closes at 7 p.m.');
+});
+test('a sentence with no match keeps the whole span', () => { const lines = R.toLines([{ start: 0, end: 9, text: 'Alpha beta. Gamma delta. Zulu yankee.' }]); const o = retime(lines, [{ start: 0, end: 3, text: 'alpha beta' }, { start: 3, end: 6, text: 'gamma' }]); assert.deepEqual([o[2].start, o[2].end], [0, 9]); });

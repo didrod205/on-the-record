@@ -27,6 +27,7 @@ The ASL video is the original. The English is a translation, and the copy says s
 |---|---|---|
 | Upload the video | `POST /v1/files` | |
 | ASL to timed English lines | `POST /v1/sign/translations`, with names and topic as `hint` | `iris.5.gaze` |
+| Find line times when IRIS 5 gives one time for the whole video | the same, for timing only | `slr.4.md` |
 | Sign one line again | the same, for one short clip | `iris.5.gaze` |
 | Sign the English back | `POST /v1/sign/generations`, one job per line | `slg.3.md` |
 | Delete the video | `DELETE /v1/files/{id}` when the job ends, or by a timer after about 20 minutes | |
@@ -44,7 +45,7 @@ Avatars signed 60 invented sentences and IRIS 5 read them back: 40 kept the same
 - It does not replace an interpreter.
 - Not for police or other law enforcement, emergencies, health diagnosis, or loans.
 - Live signing needs a judge link. Sign-Speak's API terms ask for its approval before the public can send video.
-- When IRIS 5 gives one time for several sentences, those lines share one video moment. We do not guess a finer time.
+- IRIS 5 sometimes gives one time for a whole comment. Then `slr.4.md` reads the same video and we use its segment times. If sentences still share a time, the page says so. We do not guess a finer time.
 
 ## Run the tests
 

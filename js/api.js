@@ -1,4 +1,7 @@
 // Talks to our relay, never to Sign-Speak directly. The judge code comes from the link and stays in this tab.
+import { toLines } from './record.js';
+import { needsTiming, retime } from './timing.js';
+
 export const RELAY = 'https://on-the-record.gdode2080.workers.dev';
 const KEY = 'otr-code';
 export function takeCode() {
@@ -36,11 +39,22 @@ export async function translate(blob, hint, onStep = () => {}) {
   const f = await call('POST', '/files', blob, (blob.type || 'video/mp4').split(';')[0]);
   const ready = await poll(() => call('GET', `/files/${f.id}`), (r) => r.status !== 'processing');
   if (ready.status !== 'ready') throw new ApiError('bad_video', ready.error || 'The video could not be read.');
+  const isDone = (x) => ['completed', 'failed', 'canceled'].includes(x.status);
+  const forget = (id) => call('GET', `/translations/${id}?file=${f.id}`).catch(() => {}); // a missed delete is caught by the relay's timer
   const t = await call('POST', '/translations', JSON.stringify({ file: f.id, hint }), 'application/json');
   onStep('Reading your signing.');
-  const r = await poll(() => call('GET', `/translations/${t.id}?file=${f.id}`), (x) => ['completed', 'failed', 'canceled'].includes(x.status));
-  if (r.status !== 'completed') throw new ApiError('failed', r.error || 'The signing could not be read.');
-  const segments = r.segments.filter((s) => s.text && s.text.trim());
+  const r = await poll(() => call('GET', `/translations/${t.id}`), isDone);
+  if (r.status !== 'completed') { await forget(t.id); throw new ApiError('failed', r.error || 'The signing could not be read.'); }
+  let segments = toLines(r.segments);
+  if (needsTiming(segments)) {
+    onStep('Finding the time of each line.');
+    try {
+      const q = await call('POST', '/translations', JSON.stringify({ file: f.id, timing: true }), 'application/json');
+      const g = await poll(() => call('GET', `/translations/${q.id}`), isDone, 120000);
+      if (g.status === 'completed') segments = retime(segments, g.segments);
+    } catch { /* keep the shared time; the page says so */ }
+  }
+  await forget(t.id);
   if (!segments.length) throw new ApiError('empty', 'No signing was found in this video.');
   return { ...r, segments, seconds: ready.seconds };
 }
