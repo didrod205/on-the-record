@@ -1,0 +1,94 @@
+{
+ "made": "December 28, 2026",
+ "model": "iris.5.gaze",
+ "confidence": 0.9050677772063388,
+ "segments": [
+  {
+   "start": 0.3,
+   "end": 2.267,
+   "text": "Hello, I live on Oak Street.",
+   "script": "Hello. I live on Oak Street.",
+   "back": "assets/sample/back-1.mp4"
+  },
+  {
+   "start": 2.433,
+   "end": 4.8,
+   "text": "I'm Deaf and I use American Sign Language.",
+   "script": "I am Deaf and I use American Sign Language.",
+   "back": "assets/sample/back-2.mp4"
+  },
+  {
+   "start": 4.967,
+   "end": 7.333,
+   "text": "The city wants to close the library on Sundays.",
+   "script": "The city wants to close the library on Sundays.",
+   "back": "assets/sample/back-3.mp4"
+  },
+  {
+   "start": 7.5,
+   "end": 8.667,
+   "text": "Please don't close it.",
+   "script": "Please do not close it.",
+   "back": "assets/sample/back-4.mp4"
+  },
+  {
+   "start": 8.967,
+   "end": 12.133,
+   "text": "I took my two children there last month.",
+   "script": "I take my two children there every Sunday.",
+   "back": "assets/sample/back-5.mp4",
+   "retake": {
+    "video": "assets/sample/retake-5.mp4",
+    "back": "assets/sample/retake-5-back.mp4",
+    "segments": [
+     {
+      "start": 0.3,
+      "end": 2.933,
+      "text": "I take my two children there every Sunday."
+     }
+    ]
+   },
+   "scriptBack": "assets/sample/script-5.mp4"
+  },
+  {
+   "start": 12.3,
+   "end": 14.0,
+   "text": "I went to three community meetings.",
+   "script": "Last month I went to three city meetings.",
+   "back": "assets/sample/back-6.mp4",
+   "retake": {
+    "video": "assets/sample/retake-6.mp4",
+    "back": "assets/sample/retake-6-back.mp4",
+    "segments": [
+     {
+      "start": 0.3,
+      "end": 2.4,
+      "text": "Last month, I attended two community meetings."
+     }
+    ]
+   },
+   "scriptBack": "assets/sample/script-6.mp4"
+  },
+  {
+   "start": 14.3,
+   "end": 17.2,
+   "text": "There were no interpreters.",
+   "script": "There was no interpreter.",
+   "back": "assets/sample/back-7.mp4"
+  },
+  {
+   "start": 17.5,
+   "end": 18.933,
+   "text": "Please provide an interpreter at every public meeting.",
+   "script": "Please provide an interpreter at every public meeting.",
+   "back": "assets/sample/back-8.mp4"
+  },
+  {
+   "start": 19.233,
+   "end": 19.333,
+   "text": "Thank you.",
+   "script": "Thank you.",
+   "back": "assets/sample/back-9.mp4"
+  }
+ ]
+}

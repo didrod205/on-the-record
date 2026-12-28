@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { closeLook, clipWindow, stamp, closeLookMessage } from '../js/rules.js';
+import * as R from '../js/record.js';
+import { makeZip, crc32 } from '../js/zip.js';
+
+const k = (t) => closeLook(t).kinds.join(',');
+test('numbers', () => { assert.equal(k('I went to three city meetings.'), 'number'); assert.equal(k('It costs $1,200 a year.'), 'number'); assert.equal(k('The bus comes at 7:30.'), 'number'); });
+test('dates', () => { assert.equal(k('The form is due on January 15.'), 'number,date'); assert.equal(k('It closes on Sundays.'), 'date'); assert.equal(k('The road work started in May.'), 'date'); });
+test('"may" as a verb is not a date', () => assert.equal(k('You may close it.'), ''));
+test('names, but not sentence starts or common words', () => { assert.equal(k('My daughter Emma is here.'), 'name'); assert.equal(k("I'm Deaf and I use American Sign Language."), ''); assert.equal(k('Please listen to us.'), ''); assert.equal(k('I want the owner, Mr. Harris, to build more.'), 'name'); });
+test('negation', () => { for (const t of ["Please don't close it.", 'I do not agree.', 'We never swim.', 'No interpreter came.', 'I am against it.', 'It isn’t safe.', 'I cannot use it.']) assert.ok(closeLook(t).kinds.includes('not'), t); });
+test('plain lines are not flagged', () => assert.equal(k('The bridge is safe.'), ''));
+test('spans never overlap and point at the words', () => { const t = 'On October 6 nobody told Emma Reed about 3 meetings.'; const s = closeLook(t).spans; for (let i = 1; i < s.length; i++) assert.ok(s[i].start >= s[i - 1].end); assert.ok(s.some((x) => t.slice(x.start, x.end) === 'Emma Reed')); });
+test('message reads as a sentence', () => assert.equal(closeLookMessage(['number', 'not']), 'Check this one closely. It has a number and a word like "not".'));
+test('short clips are padded, inside the video', () => { const w = clipWindow({ start: 19.36, end: 19.46 }, 19.57); assert.ok(w.end <= 19.57 && w.end - w.start >= 0.5 && w.start < 19); });
+test('stamp', () => assert.equal(stamp(75.4), '01:15'));
+
+const rec = () => { const r = R.makeRecord({ body: 'City council', topic: 'Library hours' }); r.videos = [{ id: 'v1', fileName: 'asl-original.mp4', sha256: 'ab' }]; R.setLines(r, 'v1', [{ start: 0, end: 2, text: 'I live here.' }, { start: 2, end: 4, text: 'Please close it.' }, { start: 4, end: 5, text: ' ' }]); return r; };
+test('empty segments are dropped', () => assert.equal(rec().lines.length, 2));
+test('nothing is exported before every line is confirmed', () => { const r = rec(); assert.throws(() => R.commentText(r)); R.confirm(r, 'l1'); assert.throws(() => R.timestampsCsv(r)); R.confirm(r, 'l2'); assert.match(R.commentText(r), /Please close it/); });
+test('signing again needs a new confirmation and keeps the first English', () => { const r = rec(); R.confirm(r, 'l1'); R.confirm(r, 'l2'); r.videos.push({ id: 'v2', fileName: 'asl-line-2.mp4' }); R.resign(r, 'l2', { videoId: 'v2', start: 0.2, end: 2, text: "Please don't close it." }); assert.equal(R.isComplete(r), false); R.confirm(r, 'l2'); const c = R.timestampsCsv(r); assert.match(c, /asl-line-2\.mp4/); assert.match(c, /"Please close it\."/); });
+test('editing needs a new confirmation', () => { const r = rec(); R.confirm(r, 'l1'); R.confirm(r, 'l2'); R.edit(r, 'l1', 'I live there.'); assert.equal(R.isComplete(r), false); });
+test('a record with every line struck is not complete', () => { const r = rec(); R.strike(r, 'l1'); R.strike(r, 'l2'); assert.equal(R.isComplete(r), false); });
+test('the text says the ASL video is the original; samples say do not file', () => { const r = rec(); r.sample = true; R.confirm(r, 'l1'); R.confirm(r, 'l2'); const t = R.commentText(r); assert.match(t, /ASL video is the original statement/); assert.match(t, /Do not file/); });
+test('spreadsheet formulas are neutralised', () => { const r = rec(); R.edit(r, 'l1', '=1+1'); R.confirm(r, 'l1'); R.confirm(r, 'l2'); assert.match(R.timestampsCsv(r), /"'=1\+1"/); });
+test('zip opens with the system unzip', async () => { assert.equal(crc32(new TextEncoder().encode('123456789')), 0xcbf43926); const z = makeZip([{ name: 'a.txt', data: 'hello' }, { name: 'b.bin', data: new Uint8Array([1, 2, 3]) }]); const p = `${tmpdir()}/otr-test.zip`; writeFileSync(p, new Uint8Array(await z.arrayBuffer())); assert.match(execFileSync('unzip', ['-t', p]).toString(), /No errors/); });
+test('a title stays with its name', () => { const l = R.toLines([{ start: 0, end: 1, text: 'Dr.' }, { start: 1, end: 2, text: 'Chen spoke.' }]); assert.deepEqual(l.map((x) => [x.start, x.end, x.text]), [[0, 2, 'Dr. Chen spoke.']]); assert.equal(R.toLines([{ start: 0, end: 1, text: 'I want Mr. Harris to build.' }]).length, 1); });
+test('one long segment becomes one line per sentence with the same time', () => { const l = R.toLines([{ start: 0.3, end: 13, text: 'It closes at 7 p.m. Many families work until 6 p.m. We never swim.' }]); assert.equal(l.length, 3); assert.ok(l.every((x) => x.start === 0.3 && x.end === 13 && x.shared === 3)); });

@@ -1,0 +1,57 @@
+# On the Record
+
+Sign a public comment in ASL. Get an English copy where every sentence stays tied to the moment you signed it.
+
+**Try it:** https://didrod205.github.io/on-the-record/ (press "Try the sample", no camera and no ASL needed)
+
+## The problem
+
+Public comments are open to everyone who can write English. The FCC takes comments as sign language video and also says "Providing a print copy will expedite processing" ([FCC](https://www.fcc.gov/general/formal-comments-proceedings)). Deaf Equality and other groups told the Census Bureau in March 2026 that "for many Deaf individuals, written English is a second language" ([comments, docket USBC-2026-0034](https://www.acb.org/sites/default/files/FINAL_Deaf%20Equality%20et%20al_Census%20Bureau%20Comments_March%202026.docx.pdf)).
+
+AI can write that English copy. But if English is your second language, how do you know the copy is right?
+
+## What it does
+
+1. You say who gets the comment.
+2. You sign, or use a video file.
+3. IRIS 5 turns the video into timed English lines.
+4. For each line you see your own signing at that moment, and an avatar signing the English back. You compare ASL with ASL.
+5. If a line is wrong, you sign only that line again, or change the English.
+6. When every line is confirmed, you get a printable comment, the ASL video, and a table that ties each line to its time.
+
+The ASL video is the original. The English is a translation, and the copy says so in its first paragraph. Nothing can be exported before every line is confirmed. We never file the comment for you.
+
+## How it uses the Sign-Speak API
+
+| Step | Endpoint | Model |
+|---|---|---|
+| Upload the video | `POST /v1/files` | |
+| ASL to timed English lines | `POST /v1/sign/translations`, with names and topic as `hint` | `iris.5.gaze` |
+| Sign one line again | the same, for one short clip | `iris.5.gaze` |
+| Sign the English back | `POST /v1/sign/generations`, one job per line | `slg.3.md` |
+| Delete the video | `DELETE /v1/files/{id}` when the job ends, or by a timer after about 20 minutes | |
+
+The page talks to a Cloudflare Worker (`worker/worker.js`). The Worker holds the key, checks clip length, sets spending limits, and deletes uploads.
+
+## What we measured
+
+Avatars signed 60 invented sentences and IRIS 5 read them back: 40 kept the same meaning, 17 had a wrong detail, 3 changed the claim or request. Signing only the wrong line again made 7 of the 20 right. This is a small test with avatars, not people, and an AI judged it. Every line is in [evidence/roundtrip.md](evidence/roundtrip.md).
+
+## Limits
+
+- No Deaf signer has tested this yet. It should not be used for real filings before that.
+- The avatar can sign a line in a wrong or odd way too.
+- It does not replace an interpreter.
+- Not for police or other law enforcement, emergencies, health diagnosis, or loans.
+- Live signing needs a judge link. Sign-Speak's API terms ask for its approval before the public can send video.
+- When IRIS 5 gives one time for several sentences, those lines share one video moment. We do not guess a finer time.
+
+## Run the tests
+
+`npm test` (Node 20 or newer, no packages to install)
+
+## Who made this
+
+Idea, code, copy and video were made by Claude (AI agent). Entrant: Kyoungchan Yang. The people in the videos on this site are Sign-Speak avatars.
+
+Code: MIT. Fonts: Pretendard and Source Serif 4, SIL Open Font License 1.1.
