@@ -82,6 +82,8 @@ export function timestampsCsv(rec) {
 }
 
 export const STATEMENT = 'The ASL video is the original statement. This English text is a translation of it, made by AI (Sign-Speak IRIS 5) and confirmed line by line by the person who signed it. If the two differ, the ASL video is what was said.';
+export const SAMPLE_STATEMENT = STATEMENT.replace('by the person who signed it', 'by a visitor trying the sample');
+export const statement = (rec) => (rec.sample ? SAMPLE_STATEMENT : STATEMENT);
 export const SAMPLE_NOTE = 'SAMPLE. Invented comment, signed by an avatar. Do not file this.';
 
 export function commentText(rec) {
@@ -94,7 +96,7 @@ export function commentText(rec) {
   if (c.address) head.push(`Address: ${c.address}`);
   if (c.phone) head.push(`Phone or videophone: ${c.phone}`);
   if (c.email) head.push(`Email: ${c.email}`);
-  head.push('', STATEMENT, '');
+  head.push('', statement(rec), '');
   const body = kept(rec).map((l, i) => `${String(i + 1).padStart(2)}  [${stamp(l.start)} ${fileFor(rec, l.videoId)}] ${l.text}`);
   const vids = ['', 'ASL video files and their SHA-256 fingerprints:'].concat(rec.videos.map((v) => `${v.fileName}  ${v.sha256 || ''}`));
   return head.concat(body, vids).join('\n') + '\n';

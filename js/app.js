@@ -270,7 +270,7 @@ function editLine(el, l) {
 function paper(rec) {
   const c = rec.contact; const row = (k, v) => (v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '');
   const tag = { resigned: 'signed again', edited: 'English changed by the signer' };
-  return `${rec.sample ? `<p class="stampline">${R.SAMPLE_NOTE}</p>` : ''}<h2>Public Comment</h2><dl>${row('To', rec.body)}${row('About', rec.topic)}${row('From', c.name)}${row('Address', c.address)}${row('Phone', c.phone)}${row('Email', c.email)}</dl><p class="orig">${R.STATEMENT}</p>
+  return `${rec.sample ? `<p class="stampline">${R.SAMPLE_NOTE}</p>` : ''}<h2>Public Comment</h2><dl>${row('To', rec.body)}${row('About', rec.topic)}${row('From', c.name)}${row('Address', c.address)}${row('Phone', c.phone)}${row('Email', c.email)}</dl><p class="orig">${R.statement(rec)}</p>
   <ol>${R.kept(rec).map((l) => `<li>${esc(l.text)}<small>${esc(R.fileFor(rec, l.videoId))} at ${stamp(l.start)}${tag[l.how] ? `, ${tag[l.how]}` : ''}</small></li>`).join('')}</ol>
   <p class="fp">ASL video files, SHA-256:<br>${rec.videos.filter(used(rec)).map((v) => `${esc(v.fileName)} ${v.sha256}`).join('<br>')}</p>`;
 }
