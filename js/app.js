@@ -276,7 +276,7 @@ async function theirs(host, l) {
   let job = S.backs.get(l.text);
   if (!job && S.rec.savedResult) { host.innerHTML = '<div class="vid"><p class="wait">The saved sample has no avatar video for English you typed. Live signing makes one.</p></div>'; return; }
   if (!job) job = back(l);
-  if (!job.url && !job.error) { host.innerHTML = '<div class="vid"><div class="wait"><span>The avatar is signing this line.</span><span class="fine">Often 10 to 40 seconds.</span></div></div>'; await job.promise; if (!host.isConnected) return; }
+  if (!job.url && !job.error) { host.innerHTML = '<div class="vid"><div class="wait"><span>The avatar is signing this line.</span><span class="fine">Often 10 to 40 seconds.</span></div></div>'; await job.promise; if (!host.isConnected || host.dataset.redo) return; } // the camera may be open here now
   if (job.error) {
     host.innerHTML = '<div class="vid"><div class="wait"><span>The avatar video did not arrive.</span><span class="fine">Read the English, or ask for it again.</span><button type="button">Try again</button></div></div>';
     $('button', host).onclick = () => { S.backs.delete(l.text); back(l); theirs(host, l); }; return;
@@ -292,7 +292,7 @@ function redo(el, l) {
     $('#edit', el).innerHTML = `<p class="note">${l.redone ? 'The saved sample has no third take. You can change the English instead.' : 'The saved sample has a second take only for the two lines the AI got wrong. With live signing you can redo any line.'}</p>`;
     return;
   }
-  $('#pair', el).classList.add('redoing'); $('#rcap', el).textContent = 'Sign only this line again';
+  box.dataset.redo = '1'; $('#pair', el).classList.add('redoing'); $('#rcap', el).textContent = 'Sign only this line again';
   const back2 = '<button type="button" class="link" id="stop">Keep the first signing</button>';
   const wireStop = () => { const b = $('#stop', el); if (b) b.onclick = checkLine; };
   if (rec.savedResult) {
